@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dinosaurs</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #f7f7f7; margin: 0; padding: 20px; }
+  h1 { text-align: center; color: #2e8b57; }
+  #search { display: block; margin: 20px auto; padding: 10px; width: 300px; font-size: 16px; }
+  .dino-container { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+  .dino-card { background: white; border-radius: 10px; padding: 15px; width: 250px; box-shadow: 0 2px 10px rgba(0,0,0,0.2); text-align: center; }
+  .dino-card img { width: 100%; border-radius: 10px; }
+  .dino-name { font-weight: bold; margin: 10px 0 5px 0; font-size: 18px; }
+  .dino-details { font-size: 14px; color: #555; }
+</style>
+</head>
+<body>
+
+<h1>Dinosaurs</h1>
+<input type="text" id="search" placeholder="Search Dinosaur...">
+
+<div class="dino-container" id="dinoContainer"></div>
+
+<script>
+const placeholderImg = "https://upload.wikimedia.org/wikipedia/commons/3/39/Herbivorous_dinosaurs.png";
+
+const dinosaurs = [
+  { name: "Tyrannosaurus Rex", image: "https://upload.wikimedia.org/wikipedia/commons/1/1e/Tyrannosaurus_Rex_Holotype.jpg", details: "One of the largest land predators, lived about 68–66 million years ago." },
+  { name: "Triceratops", image: "https://upload.wikimedia.org/wikipedia/commons/5/5a/Triceratops_BW.jpg", details: "A large herbivore known for its three horns and frill." },
+  { name: "Velociraptor", image: "https://upload.wikimedia.org/wikipedia/commons/7/7b/Velociraptor_mongoliensis_1.jpg", details: "Small, fast carnivore with feathers and sickle‑like claws." },
+  { name: "Brachiosaurus", image: "https://upload.wikimedia.org/wikipedia/commons/3/3c/Brachiosaurus_DB.jpg", details: "Huge herbivore with a long neck that could reach high trees." },
+  { name: "Stegosaurus", image: "https://upload.wikimedia.org/wikipedia/commons/6/6e/Stegosaurus_BW.jpg", details: "Herbivore with large back plates and tail spikes." },
+  { name: "Spinosaurus", image: "https://upload.wikimedia.org/wikipedia/commons/9/99/Spinosaurus_BW.jpg", details: "Large semi‑aquatic predator with a sail‑like spine." },
+  { name: "Allosaurus", image: "https://upload.wikimedia.org/wikipedia/commons/1/1c/Allosaurus_FMNH.jpg", details: "A major carnivorous dinosaur from the Late Jurassic." },
+  { name: "Apatosaurus", image: "https://upload.wikimedia.org/wikipedia/commons/5/5b/Apatosaurus.jpg", details: "Large long‑necked herbivore with a whip‑like tail." },
+  { name: "Ankylosaurus", image: "https://upload.wikimedia.org/wikipedia/commons/1/10/Ankylosaurus_BW.jpg", details: "Heavily armored herbivore with a clubbed tail." },
+  { name: "Diplodocus", image: "https://upload.wikimedia.org/wikipedia/commons/4/46/Diplodocus_Carnegie.jpg", details: "Well‑known long‑necked herbivore of the Late Jurassic." },
+  { name: "Iguanodon", image: "", details: "Early herbivore with distinctive thumb spikes." },
+  { name: "Parasaurolophus", image: "", details: "Herbivore with a long crest used for sound and display." },
+  { name: "Pachycephalosaurus", image: "", details: "Dome‑headed herbivore known for thick skull." },
+  { name: "Ceratosaurus", image: "", details: "Carnivorous dinosaur with a blade‑like horn." },
+  { name: "Carnotaurus", image: "", details: "Fast predator with small horns over the eyes." },
+  { name: "Oviraptor", image: "", details: "Small omnivorous dinosaur once thought to steal eggs." },
+  { name: "Deinonychus", image: "", details: "Agile predator with a large sickle claw." },
+  { name: "Therizinosaurus", image: "", details: "Herbivore with huge scythe‑like claws." },
+  { name: "Giganotosaurus", image: "", details: "One of the largest carnivores of the Cretaceous." },
+  { name: "Troodon", image: "", details: "Small, bird‑like omnivore with keen senses." },
+  { name: "Mapusaurus", image: "", details: "Large carnivore known from Argentina." },
+  { name: "Edmontosaurus", image: "", details: "Duck‑billed herbivore common in the Late Cretaceous." },
+  { name: "Euoplocephalus", image: "", details: "Armored herbivore with a broad skull." },
+  { name: "Maiasaura", image: "", details: "Herbivore known for nesting behavior." },
+  { name: "Hadrosaurus", image: "", details: "Early duck‑billed herbivore." },
+  { name: "Corythosaurus", image: "", details: "Duck‑billed herbivore with a crest." },
+  { name: "Lambeosaurus", image: "", details: "Crest‑headed duck‑bill." },
+  { name: "Ouranosaurus", image: "", details: "Sail‑backed herbivore from Africa." },
+  { name: "Dryosaurus", image: "", details: "Small, quick herbivore of the Jurassic." },
+  { name: "Camptosaurus", image: "", details: "Early herbivore related to hadrosaurs." },
+  // continue filling names…
+  // Using placeholder for many
+  { name: "Abelisaurus", image: "", details: "Carnivorous dinosaur from South America." },
+  { name: "Albertosaurus", image: "", details: "Tyrannosaur‑relative from North America." },
+  { name: "Amargasaurus", image: "", details: "Spined sauropod from South America." },
+  { name: "Argentinosaurus", image: "", details: "One of the largest known sauropods." },
+  { name: "Baryonyx", image: "", details: "Fish‑eating carnivore with a long snout." },
+  { name: "Carcharodontosaurus", image: "", details: "Massive carnivore with blade‑like teeth." },
+  { name: "Chasmosaurus", image: "", details: "Frilled herbivore with large brow horns." },
+  { name: "Coelophysis", image: "", details: "One of the earliest known dinosaurs." },
+  { name: "Compsognathus", image: "", details: "Small, two‑legged carnivore." },
+  { name: "Cryolophosaurus", image: "", details: "Carnivore from Antarctica." },
+  { name: "Dilophosaurus", image: "", details: "Early carnivore with paired crests." },
+  { name: "Guanlong", image: "", details: "Early tyrannosauroid with a crest." },
+  { name: "Herrerasaurus", image: "", details: "One of the first large carnivores." },
+  { name: "Hypsilophodon", image: "", details: "Small fast herbivore." },
+  { name: "Kentrosaurus", image: "", details: "Spiked Jurassic herbivore." },
+  { name: "Microraptor", image: "", details: "Small feathered four‑winged dinosaur." },
+  { name: "Monolophosaurus", image: "", details: "Single‑crested carnivore." },
+  { name: "Nigersaurus", image: "", details: "Sauropod with many small teeth." },
+  { name: "Plateosaurus", image: "", details: "Early long‑necked herbivore." },
+  { name: "Protoceratops", image: "", details: "Small herbivore with a broad frill." },
+  { name: "Psittacosaurus", image: "", details: "Parrot‑beaked herbivore." },
+  { name: "Riojasaurus", image: "", details: "Early sauropod relative." },
+  { name: "Saurolophus", image: "", details: "Duck‑billed herbivore with a crest." },
+  { name: "Saurophaganax", image: "", details: "Large carnivore from the Late Jurassic." },
+  { name: "Shunosaurus", image: "", details: "Sauropod with tail club." },
+  { name: "Sinornithosaurus", image: "", details: "Feathered dromaeosaurid." },
+  { name: "Styracosaurus", image: "", details: "Horned herbivore with spikes." },
+  { name: "Suchomimus", image: "", details: "Fish‑eating spinosaurid." },
+  { name: "Tarbosaurus", image: "", details: "Asian tyrannosaurid." },
+  { name: "Torvosaurus", image: "", details: "Large Jurassic carnivore." },
+  { name: "Utahraptor", image: "", details: "Large North American raptor." },
+  { name: "Wuerhosaurus", image: "", details: "Stegosaur from China." },
+  { name: "Xenotarsosaurus", image: "", details: "Argentinian theropod." },
+  { name: "Yangchuanosaurus", image: "", details: "Large Jurassic carnivore from China." },
+  { name: "Zuniceratops", image: "", details: "Early ceratopsian from North America." }
+];
+
+function displayDinosaurs(list) {
+  const container = document.getElementById('dinoContainer');
+  container.innerHTML = '';
+  list.forEach(dino => {
+    const card = document.createElement('div');
+    card.className = 'dino-card';
+    card.innerHTML = `
+      <img src="${dino.image || placeholderImg}" alt="${dino.name}">
+      <div class="dino-name">${dino.name}</div>
+      <div class="dino-details">${dino.details}</div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+displayDinosaurs(dinosaurs);
+
+document.getElementById('search').addEventListener('input', (e) => {
+  const searchText = e.target.value.toLowerCase();
+  const filtered = dinosaurs.filter(d => d.name.toLowerCase().includes(searchText));
+  displayDinosaurs(filtered);
+});
+</script>
+
+</body>
+</html>
